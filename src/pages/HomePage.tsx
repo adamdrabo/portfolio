@@ -8,7 +8,6 @@ function HomePage() {
     <main>
       <Hero />
       <div id="work">
-        <ProjectSection category="web" />
         <ProjectSection category="mobile" />
       </div>
       <About />

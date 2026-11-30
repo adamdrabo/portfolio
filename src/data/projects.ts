@@ -1,4 +1,7 @@
 import type { Project } from '../types/project'
+import rateExchangeImage from '../assets/projects/rate-exchange.webp'
+import sofraImage from '../assets/projects/sofra.webp'
+import cineficheImage from '../assets/projects/cinefiche.webp'
 
 export const projects: Project[] = [
   {
@@ -7,6 +10,13 @@ export const projects: Project[] = [
     name: 'rate-exchange',
     coverTitle: 'CAD / XOF',
     theme: 'green',
+    image: {
+      src: rateExchangeImage,
+      alt: {
+        fr: 'Écran du convertisseur CAD vers XOF avec le taux du marché, la courbe sur 7 jours et la comparaison des services d’envoi',
+        en: 'CAD to XOF converter screen showing the market rate, the 7-day chart and a comparison of money transfer services',
+      },
+    },
     platform: {
       fr: 'Android',
       en: 'Android',
@@ -24,6 +34,13 @@ export const projects: Project[] = [
     name: 'Sofra',
     coverTitle: 'Sofra',
     theme: 'peach',
+    image: {
+      src: sofraImage,
+      alt: {
+        fr: 'Écran « Ma semaine » de Sofra avec les jours de la semaine à planifier et le bouton pour créer un plan de 7 jours',
+        en: 'Sofra “My week” screen showing the days of the week to plan and the button to create a 7-day plan',
+      },
+    },
     platform: {
       fr: 'Mobile multiplateforme',
       en: 'Cross-platform mobile',
@@ -41,6 +58,13 @@ export const projects: Project[] = [
     name: 'CinéFiche',
     coverTitle: 'CinéFiche',
     theme: 'dark',
+    image: {
+      src: cineficheImage,
+      alt: {
+        fr: 'Écran de recherche de CinéFiche avec un champ de recherche et une grille d’affiches de films',
+        en: 'CinéFiche search screen with a search field and a grid of movie posters',
+      },
+    },
     platform: {
       fr: 'iOS',
       en: 'iOS',
@@ -50,5 +74,6 @@ export const projects: Project[] = [
       en: 'Personal movie journal powered by the TMDb API. Solo project presented as an exam.',
     },
     technologies: ['SwiftUI', 'Core Data', 'MVVM'],
+    githubUrl: 'https://github.com/adamdrabo/cinefiche',
   },
 ]
