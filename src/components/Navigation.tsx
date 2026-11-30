@@ -7,62 +7,38 @@ import styles from './Navigation.module.css'
 function Navigation() {
   const { t } = useLanguage()
   const [isMenuOpen, setIsMenuOpen] = useState(false)
-  const [isWorkOpen, setIsWorkOpen] = useState(false)
-  const workRef = useRef<HTMLLIElement>(null)
-  const workButtonRef = useRef<HTMLButtonElement>(null)
+  const firstLinkRef = useRef<HTMLAnchorElement>(null)
   const burgerRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
-    function handlePointerDown(event: PointerEvent) {
-      if (workRef.current && !workRef.current.contains(event.target as Node)) {
-        setIsWorkOpen(false)
-      }
-    }
-
     function handleKeyDown(event: KeyboardEvent) {
-      if (event.key !== 'Escape') {
-        return
-      }
-
-      if (isMenuOpen) {
-        setIsWorkOpen(false)
+      if (event.key === 'Escape' && isMenuOpen) {
         setIsMenuOpen(false)
         burgerRef.current?.focus()
-        return
-      }
-
-      if (isWorkOpen) {
-        setIsWorkOpen(false)
-        if (workRef.current?.contains(document.activeElement)) {
-          workButtonRef.current?.focus()
-        }
       }
     }
 
-    document.addEventListener('pointerdown', handlePointerDown)
     document.addEventListener('keydown', handleKeyDown)
 
     return () => {
-      document.removeEventListener('pointerdown', handlePointerDown)
       document.removeEventListener('keydown', handleKeyDown)
-    }
-  }, [isMenuOpen, isWorkOpen])
-
-  useEffect(() => {
-    if (isMenuOpen) {
-      workButtonRef.current?.focus()
     }
   }, [isMenuOpen])
 
-  function closeMenus() {
-    setIsWorkOpen(false)
+  useEffect(() => {
+    if (isMenuOpen) {
+      firstLinkRef.current?.focus()
+    }
+  }, [isMenuOpen])
+
+  function closeMenu() {
     setIsMenuOpen(false)
   }
 
   return (
     <header className={styles.header}>
       <div className={`container ${styles.inner}`}>
-        <a href="#top" className={styles.logo} onClick={closeMenus}>
+        <a href="#top" className={styles.logo} onClick={closeMenu}>
           <span className={styles.mark} aria-hidden="true">
             <span />
             <span />
@@ -73,33 +49,13 @@ function Navigation() {
 
         <nav aria-label={t.nav.mainLabel} className={styles.nav}>
           <ul id="main-menu" className={`${styles.menu} ${isMenuOpen ? styles.menuOpen : ''}`}>
-            <li ref={workRef} className={styles.dropdown}>
-              <button
-                ref={workButtonRef}
-                type="button"
-                className={styles.link}
-                aria-expanded={isWorkOpen}
-                aria-controls="work-menu"
-                onClick={() => setIsWorkOpen(!isWorkOpen)}
-              >
+            <li>
+              <a ref={firstLinkRef} href="#work" className={styles.link} onClick={closeMenu}>
                 {t.nav.achievements}
-                <span className={styles.chevron} aria-hidden="true" />
-              </button>
-              <ul id="work-menu" className={`${styles.submenu} ${isWorkOpen ? styles.submenuOpen : ''}`}>
-                <li>
-                  <a href="#web" className={styles.sublink} onClick={closeMenus}>
-                    {t.nav.web}
-                  </a>
-                </li>
-                <li>
-                  <a href="#mobile" className={styles.sublink} onClick={closeMenus}>
-                    {t.nav.mobile}
-                  </a>
-                </li>
-              </ul>
+              </a>
             </li>
             <li>
-              <a href="#about" className={styles.link} onClick={closeMenus}>
+              <a href="#about" className={styles.link} onClick={closeMenu}>
                 {t.nav.about}
               </a>
             </li>
@@ -111,7 +67,7 @@ function Navigation() {
               </li>
             )}
             <li>
-              <a href="#contact" className={styles.link} onClick={closeMenus}>
+              <a href="#contact" className={styles.link} onClick={closeMenu}>
                 {t.nav.contact}
               </a>
             </li>
