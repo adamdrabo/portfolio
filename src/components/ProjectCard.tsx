@@ -13,9 +13,18 @@ function ProjectCard({ project }: ProjectCardProps) {
     <article className={styles.card}>
       <div className={`${styles.cover} ${styles[project.theme]}`}>
         <span className={styles.platform}>{project.platform[language]}</span>
-        <p className={styles.coverTitle} aria-hidden="true">
-          {project.coverTitle}
-        </p>
+        {project.image ? (
+          <img
+            src={project.image.src}
+            alt={project.image.alt[language]}
+            className={styles.coverImage}
+            loading="lazy"
+          />
+        ) : (
+          <p className={styles.coverTitle} aria-hidden="true">
+            {project.coverTitle}
+          </p>
+        )}
       </div>
 
       <div className={styles.body}>
