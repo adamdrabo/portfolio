@@ -38,7 +38,7 @@ export const en: Translations = {
       title: 'What I build for the web',
     },
     mobile: {
-      eyebrow: '02 · Mobile work',
+      eyebrow: '01 · Mobile work',
       title: "What I've built for mobile",
     },
     emptyTitle: 'Projects coming soon',
@@ -49,18 +49,18 @@ export const en: Translations = {
     next: 'Next project',
   },
   about: {
-    eyebrow: '03 · About',
+    eyebrow: '02 · About',
     title: "Hi, I'm Adam.",
-    lead: "I live in Montréal-Est. I completed my AEC in mobile application development at Collège Ahuntsic in 2026, and I'm now continuing to learn web development.",
+    lead: "I completed my AEC in mobile application development at Collège Ahuntsic in 2026, and I'm still learning today.",
     body: 'What drives me: building apps that meet real needs, often those of the African diaspora. Outside of code, I coordinated volunteers for eight years, and I play soccer.',
     stats: [
       { value: 'AEC', label: 'Collège Ahuntsic, 2026' },
-      { value: '3 platforms', label: 'Android, iOS, Web' },
+      { value: '2 platforms', label: 'Android, iOS' },
       { value: '8 years', label: 'coordinating volunteers' },
     ],
   },
   contact: {
-    eyebrow: '04 · Contact',
+    eyebrow: '03 · Contact',
     title: 'A job, a project, a question?',
     text: 'Write to me, I answer every message.',
     emailCta: 'Send an email',
