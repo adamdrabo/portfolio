@@ -63,6 +63,7 @@ export const fr = {
     text: 'Écrivez-moi, je réponds à tous les messages.',
     copyEmail: 'Copier l’adresse courriel',
     copied: 'Adresse copiée',
+    copyFailed: 'Copie impossible, notez l’adresse',
     emailCta: 'Écrire un courriel',
     newTab: 'nouvel onglet',
   },

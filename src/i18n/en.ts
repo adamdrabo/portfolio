@@ -65,6 +65,7 @@ export const en: Translations = {
     text: 'Write to me, I answer every message.',
     copyEmail: 'Copy email address',
     copied: 'Address copied',
+    copyFailed: 'Copy failed, please note the address',
     emailCta: 'Send an email',
     newTab: 'new tab',
   },
