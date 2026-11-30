@@ -41,6 +41,18 @@ function Contact() {
             {t.contact.title}
           </h2>
           <p className={styles.subtitle}>{t.contact.text}</p>
+          <button
+            type="button"
+            className={styles.copy}
+            aria-label={`${t.contact.copyEmail} ${contact.email}`}
+            onClick={copyEmail}
+          >
+            <span className={styles.email}>{isCopied ? t.contact.copied : contact.email}</span>
+            <span aria-hidden="true">{isCopied ? '✓' : '⧉'}</span>
+          </button>
+          <p className={styles.status} role="status">
+            {isCopied ? t.contact.copied : ''}
+          </p>
         </div>
 
         <div className={styles.actions}>
@@ -48,15 +60,6 @@ function Contact() {
             {t.contact.emailCta}
             <span aria-hidden="true">→</span>
           </a>
-          <button
-            type="button"
-            className={`${styles.secondary} ${styles.copy}`}
-            aria-label={`${t.contact.copyEmail} ${contact.email}`}
-            onClick={copyEmail}
-          >
-            <span className={styles.email}>{isCopied ? t.contact.copied : contact.email}</span>
-            <span aria-hidden="true">{isCopied ? '✓' : '⧉'}</span>
-          </button>
           <a
             href={contact.githubUrl}
             target="_blank"
@@ -67,9 +70,6 @@ function Contact() {
             {contact.githubLabel}
             <span aria-hidden="true">↗</span>
           </a>
-          <p className={styles.status} role="status">
-            {isCopied ? t.contact.copied : ''}
-          </p>
         </div>
       </div>
     </section>
