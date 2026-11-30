@@ -8,7 +8,6 @@ export const fr = {
     web: 'Web',
     mobile: 'Mobile',
     about: 'À propos',
-    cv: 'CV',
     contact: 'Contact',
     openMenu: 'Ouvrir le menu',
     closeMenu: 'Fermer le menu',
@@ -22,7 +21,8 @@ export const fr = {
     intro:
       "Développeur Android (Kotlin, Jetpack Compose), diplômé d'une AEC en développement d'applications mobiles au Collège Ahuntsic. J'aime construire des outils concrets, en particulier pour la diaspora africaine.",
     primaryCta: 'Voir mes réalisations',
-    secondaryCta: 'Télécharger mon CV',
+    secondaryCta: 'Demander mon CV',
+    cvRequestSubject: 'Demande de CV',
     mockup: {
       amount: 'Montant',
       result: 'Résultat',
@@ -61,6 +61,9 @@ export const fr = {
     eyebrow: '03 · Contact',
     title: 'Un poste, un projet, une question?',
     text: 'Écrivez-moi, je réponds à tous les messages.',
+    copyEmail: 'Copier l’adresse courriel',
+    copied: 'Adresse copiée',
+    copyFailed: 'Copie impossible, notez l’adresse',
     emailCta: 'Écrire un courriel',
     newTab: 'nouvel onglet',
   },
