@@ -1,9 +1,30 @@
+import { useEffect, useState } from 'react'
 import { contact } from '../data/contact'
 import { useLanguage } from '../hooks/useLanguage'
 import styles from './Contact.module.css'
 
 function Contact() {
   const { t } = useLanguage()
+  const [isCopied, setIsCopied] = useState(false)
+
+  useEffect(() => {
+    if (!isCopied) {
+      return
+    }
+
+    const timeout = window.setTimeout(() => setIsCopied(false), 2000)
+
+    return () => window.clearTimeout(timeout)
+  }, [isCopied])
+
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(contact.email)
+      setIsCopied(true)
+    } catch {
+      setIsCopied(false)
+    }
+  }
 
   return (
     <section id="contact" className={`container ${styles.section}`} aria-labelledby="contact-title">
@@ -27,6 +48,15 @@ function Contact() {
             {t.contact.emailCta}
             <span aria-hidden="true">→</span>
           </a>
+          <button
+            type="button"
+            className={`${styles.secondary} ${styles.copy}`}
+            aria-label={`${t.contact.copyEmail} ${contact.email}`}
+            onClick={copyEmail}
+          >
+            <span className={styles.email}>{isCopied ? t.contact.copied : contact.email}</span>
+            <span aria-hidden="true">{isCopied ? '✓' : '⧉'}</span>
+          </button>
           <a
             href={contact.githubUrl}
             target="_blank"
@@ -37,6 +67,9 @@ function Contact() {
             {contact.githubLabel}
             <span aria-hidden="true">↗</span>
           </a>
+          <p className={styles.status} role="status">
+            {isCopied ? t.contact.copied : ''}
+          </p>
         </div>
       </div>
     </section>

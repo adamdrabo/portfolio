@@ -27,11 +27,12 @@ function Hero() {
             {t.hero.primaryCta}
             <span aria-hidden="true">→</span>
           </a>
-          {contact.cvUrl && (
-            <a href={contact.cvUrl} download className={styles.secondary}>
-              {t.hero.secondaryCta}
-            </a>
-          )}
+          <a
+            href={`mailto:${contact.email}?subject=${encodeURIComponent(t.hero.cvRequestSubject)}`}
+            className={styles.secondary}
+          >
+            {t.hero.secondaryCta}
+          </a>
         </div>
       </div>
 

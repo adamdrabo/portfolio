@@ -112,6 +112,25 @@
   color: var(--color-green);
 }
 
+.copy {
+  width: 100%;
+  background-color: transparent;
+  text-align: left;
+}
+
+.email {
+  overflow-wrap: anywhere;
+}
+
+.status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 @media (max-width: 959px) {
   .card {
     grid-template-columns: minmax(0, 1fr);

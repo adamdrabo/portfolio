@@ -10,7 +10,6 @@ export const en: Translations = {
     web: 'Web',
     mobile: 'Mobile',
     about: 'About',
-    cv: 'Resume',
     contact: 'Contact',
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
@@ -24,7 +23,8 @@ export const en: Translations = {
     intro:
       'Android developer (Kotlin, Jetpack Compose) with an AEC in mobile application development from Collège Ahuntsic. I enjoy building practical tools, especially for the African diaspora.',
     primaryCta: 'See my work',
-    secondaryCta: 'Download my resume',
+    secondaryCta: 'Request my resume',
+    cvRequestSubject: 'Resume request',
     mockup: {
       amount: 'Amount',
       result: 'Result',
@@ -63,6 +63,8 @@ export const en: Translations = {
     eyebrow: '03 · Contact',
     title: 'A job, a project, a question?',
     text: 'Write to me, I answer every message.',
+    copyEmail: 'Copy email address',
+    copied: 'Address copied',
     emailCta: 'Send an email',
     newTab: 'new tab',
   },
